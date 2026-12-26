@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nanga 6 peru — JEE Mock Test &amp; Online OMR Platform</title>
+  <title>Nanga 6 Peru — JEE Mock Test &amp; Online OMR Platform</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -138,7 +138,7 @@
         <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">2</span>
         <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">6</span>
       </div>
-      <span class="text-white/95">JEE Mock Test Portal &bull; nanga 6 peru</span>
+      <span class="text-white/95">JEE Mock Test Portal &bull; Nanga 6 Peru</span>
       <button onclick="scrollToLibrary()" class="underline underline-offset-4 font-semibold hover:text-white/80 inline-flex items-center gap-1 transition">
         Start a mock test <span aria-hidden="true">&rarr;</span>
       </button>
@@ -151,7 +151,7 @@
       <div class="h-[72px] flex items-center justify-between gap-4">
         <!-- Left: Pure Typography Wordmark (NO Logo Icon) -->
         <button onclick="switchView('dashboard')" class="text-[20px] font-extrabold tracking-tight text-navy hover:opacity-80 transition shrink-0">
-          nanga 6 peru
+          Nanga 6 Peru
         </button>
 
         <!-- Center: Clean Horizontal Links -->
@@ -166,7 +166,7 @@
         <div class="flex items-center gap-2.5 shrink-0">
           <button onclick="openNameModal()" title="Switch Student Name" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-[13px] font-semibold text-slate-700 transition">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="nav-student-name" class="max-w-[90px] truncate">Arun</span>
+            <span id="nav-student-name" class="max-w-[90px] truncate">Malt</span>
             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
           </button>
 
@@ -199,7 +199,7 @@
       <div class="hero-backdrop rounded-t-2xl px-4 sm:px-8 pt-12 sm:pt-16 pb-0 text-center">
         <!-- Pill Badge -->
         <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600 mb-6">
-          For JEE Aspirants &bull; nanga 6 peru
+          For JEE Aspirants &bull; Nanga 6 Peru
         </div>
 
         <!-- Centered Headline -->
@@ -237,7 +237,7 @@
               <aside class="hidden md:flex md:col-span-3 bg-white border-r border-slate-200/90 p-4 flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                    <span class="font-bold text-sm text-navy tracking-tight">nanga 6 peru</span>
+                    <span class="font-bold text-sm text-navy tracking-tight">Nanga 6 Peru</span>
                     <span class="w-5 h-5 rounded border border-slate-200 text-slate-400 flex items-center justify-center text-[10px]">
                       <i class="fa-solid fa-angles-left"></i>
                     </span>
@@ -270,7 +270,7 @@
                     <span id="showcase-count-badge" class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-700 font-mono text-xs font-semibold">1</span>
                     <span class="text-slate-300">|</span>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-600">
-                      nanga 6 peru Library <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+                      Nanga 6 Peru Library <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
                     </span>
                   </div>
                   <button onclick="openAdmin()" class="text-xs font-semibold text-bannerBlue hover:underline">+ Add Paper</button>
@@ -386,7 +386,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Group Leaderboard</h2>
-          <p class="text-sm text-slate-500 mt-1">Real-time ranks for nanga 6 peru sorted by Score, Accuracy, and Time.</p>
+          <p class="text-sm text-slate-500 mt-1">Real-time ranks for Nanga 6 Peru sorted by Score, Accuracy, and Time.</p>
         </div>
         <select id="lb-filter" onchange="renderLeaderboard()" class="w-full sm:w-64 px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-medium text-navy focus:outline-none focus:border-navy">
           <option value="all">All Mock Tests</option>
@@ -478,7 +478,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Admin Portal</h2>
-          <p class="text-sm text-slate-500 mt-1">Upload question paper PDFs and answer keys for nanga 6 peru.</p>
+          <p class="text-sm text-slate-500 mt-1">Upload question paper PDFs and answer keys for Nanga 6 Peru.</p>
         </div>
         <button onclick="lockAdmin()" class="self-start sm:self-auto px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-navy transition">
           <i class="fa-solid fa-lock mr-1.5 text-xs"></i> Lock Admin
@@ -587,7 +587,7 @@
           <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Group</h4>
           <ul class="space-y-2.5 text-sm text-white/90">
             <li><button onclick="openNameModal()" class="hover:text-bannerBlue transition">Switch Student Profile</button></li>
-            <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">nanga 6 peru Ranks</button></li>
+            <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">Nanga 6 Peru Ranks</button></li>
             <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">Accuracy Analytics</button></li>
           </ul>
         </div>
@@ -602,8 +602,8 @@
       </div>
 
       <div class="mt-12 pt-8 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <div class="font-bold text-white text-sm">nanga 6 peru</div>
-        <div>&copy; 2026 nanga 6 peru &bull; JEE Mock Test &amp; Online OMR Platform</div>
+        <div class="font-bold text-white text-sm">Nanga 6 Peru</div>
+        <div>&copy; 2026 Nanga 6 Peru &bull; JEE Mock Test &amp; Online OMR Platform</div>
       </div>
     </div>
   </footer>
@@ -738,7 +738,7 @@
     const LS_TESTS = 'nanga6peru_tests_v2';
     const LS_SUBS = 'nanga6peru_subs_v2';
     const LS_USER = 'nanga6peru_user_v2';
-    const SQUAD_PRESETS = ['Arun', 'Karthik', 'Praveen', 'Vikram', 'Surya', 'Deepak'];
+    const SQUAD_PRESETS = ['Malt', 'Karthik', 'danabal', 'julla', 'ramchnathran', 'jacky'];
 
     // Pre-loaded Demo Mock Test (10 sample JEE questions: 8 MCQs + 2 Numericals)
     const DEMO_TEST = {
@@ -812,7 +812,7 @@
         num: '05',
         label: 'Group Leaderboard',
         title: 'Group Leaderboard',
-        desc: 'Compare scores, accuracy, and speed across all 6 friends in nanga 6 peru in real time.',
+        desc: 'Compare scores, accuracy, and speed across all 6 friends in Nanga 6 Peru in real time.',
         cta: 'View Leaderboard',
         action: () => switchView('leaderboard'),
         dotX: 850, dotY: 430,
@@ -967,7 +967,7 @@
       } catch { return []; }
     }
     const saveSubs = (arr) => localStorage.setItem(LS_SUBS, JSON.stringify(arr));
-    const getUser = () => localStorage.getItem(LS_USER) || 'Arun';
+    const getUser = () => localStorage.getItem(LS_USER) || 'Malt';
 
     /* ==================== UI Utilities ==================== */
     let toastTimer = null;
