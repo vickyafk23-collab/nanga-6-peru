@@ -738,7 +738,7 @@
     const LS_TESTS = 'nanga6peru_tests_v2';
     const LS_SUBS = 'nanga6peru_subs_v2';
     const LS_USER = 'nanga6peru_user_v2';
-    const SQUAD_PRESETS = ['Malt', 'Karthik', 'danabal', 'julla', 'ramchnathran', 'jacky'];
+    const SQUAD_PRESETS = ['Malt', 'Vicky - MIT', 'danabal', 'julla', 'ramchnathran', 'jacky'];
 
     // Pre-loaded Demo Mock Test (10 sample JEE questions: 8 MCQs + 2 Numericals)
     const DEMO_TEST = {
