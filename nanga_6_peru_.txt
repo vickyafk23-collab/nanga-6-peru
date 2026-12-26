@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nanga 6 peru — JEE Mock Test &amp; Online OMR Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: '#0B1221',
+            navySoft: '#162033',
+            bannerBlue: '#1591FF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #0B1221;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Announcement Bar Chevron Patterns */
+    .banner-chevrons-left {
+      background-image: url("data:image/svg+xml,%3Csvg width='18' height='24' viewBox='0 0 18 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2L4 12L14 22V2Z' fill='white' fill-opacity='0.14'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: left center;
+    }
+    .banner-chevrons-right {
+      background-image: url("data:image/svg+xml,%3Csvg width='18' height='24' viewBox='0 0 18 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 2L14 12L4 22V2Z' fill='white' fill-opacity='0.14'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: right center;
+    }
+
+    /* Hero inner soft gray backdrop fading to white */
+    .hero-backdrop {
+      background: linear-gradient(180deg, #F8F9FB 0%, #F8F9FB 72%, #FFFFFF 100%);
+    }
+
+    /* Dark Showcase Frame with soft top radial glow */
+    .showcase-frame {
+      background: radial-gradient(65% 55% at 50% 0%, rgba(56, 130, 246, 0.18) 0%, rgba(14, 21, 37, 0.96) 65%, #0E1525 100%);
+    }
+
+    /* Smooth scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    /* Arc Stepper Center Content Animation */
+    .arc-content-anim {
+      animation: arcFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes arcFadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glowing Purple Orbit Dot */
+    .orbit-dot {
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 0 5px rgba(168, 85, 247, 0.2), 0 0 16px rgba(168, 85, 247, 0.75);
+    }
+
+    /* NTA OMR Palette Cells */
+    .nta-cell {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0B1221;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .nta-cell:hover { border-color: #0B1221; transform: translateY(-1px); }
+    .nta-cell.current { box-shadow: 0 0 0 2.5px #0B1221; border-color: #0B1221; z-index: 2; }
+    .nta-cell.answered { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+    .nta-cell.visited { background: #EF4444; border-color: #EF4444; color: #FFFFFF; }
+    .nta-cell.marked { background: #7C3AED; border-color: #7C3AED; color: #FFFFFF; }
+    .nta-cell.answered-marked { background: #7C3AED; border-color: #7C3AED; color: #FFFFFF; }
+    .nta-cell.answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #10B981;
+      border: 2px solid #FFFFFF;
+    }
+
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-navy">
+
+  <!-- ==================== 1. TOP ELECTRIC-BLUE ANNOUNCEMENT BAR ==================== -->
+  <div class="w-full bg-bannerBlue text-white relative overflow-hidden">
+    <!-- Left & Right Repeating Translucent Chevron Patterns -->
+    <div class="hidden md:block absolute inset-y-0 left-0 w-1/4 banner-chevrons-left pointer-events-none"></div>
+    <div class="hidden md:block absolute inset-y-0 right-0 w-1/4 banner-chevrons-right pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px] font-medium">
+      <!-- Four Crisp White Boxed Digits: 2 0 2 6 -->
+      <div class="inline-flex items-center gap-1">
+        <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">2</span>
+        <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">0</span>
+        <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">2</span>
+        <span class="w-5 h-5 rounded-[4px] bg-white text-navy font-extrabold text-[11px] inline-flex items-center justify-center shadow-xs">6</span>
+      </div>
+      <span class="text-white/95">JEE Mock Test Portal &bull; nanga 6 peru</span>
+      <button onclick="scrollToLibrary()" class="underline underline-offset-4 font-semibold hover:text-white/80 inline-flex items-center gap-1 transition">
+        Start a mock test <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY WHITE NAVBAR (NO LOGO ICON) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-[72px] flex items-center justify-between gap-4">
+        <!-- Left: Pure Typography Wordmark (NO Logo Icon) -->
+        <button onclick="switchView('dashboard')" class="text-[20px] font-extrabold tracking-tight text-navy hover:opacity-80 transition shrink-0">
+          nanga 6 peru
+        </button>
+
+        <!-- Center: Clean Horizontal Links -->
+        <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-slate-700">
+          <button data-nav="dashboard" onclick="switchView('dashboard')" class="nav-link hover:text-navy transition">Mock Tests</button>
+          <button onclick="scrollToWorkflow()" class="hover:text-navy transition">Workflow</button>
+          <button data-nav="leaderboard" onclick="switchView('leaderboard')" class="nav-link hover:text-navy transition">Leaderboard</button>
+          <button data-nav="admin" onclick="openAdmin()" class="nav-link hover:text-navy transition">Admin Portal</button>
+        </nav>
+
+        <!-- Right: Student Name Pill + Dark Navy CTA -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="openNameModal()" title="Switch Student Name" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-[13px] font-semibold text-slate-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="nav-student-name" class="max-w-[90px] truncate">Arun</span>
+            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+          </button>
+
+          <button onclick="scrollToLibrary()" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-navy hover:bg-navySoft text-white text-[13px] font-semibold transition">
+            Start Mock Test
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="switchView('dashboard'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Mock Tests</button>
+        <button onclick="scrollToWorkflow(); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Workflow</button>
+        <button onclick="switchView('leaderboard'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Leaderboard</button>
+        <button onclick="openAdmin(); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-navy hover:bg-slate-50">Admin Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LANDING / DASHBOARD ==================== -->
+  <main id="view-dashboard" class="view fade-in flex-1">
+
+    <!-- 3. HERO SECTION (EXACT EDISONOS LAYOUT) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      <div class="hero-backdrop rounded-t-2xl px-4 sm:px-8 pt-12 sm:pt-16 pb-0 text-center">
+        <!-- Pill Badge -->
+        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600 mb-6">
+          For JEE Aspirants &bull; nanga 6 peru
+        </div>
+
+        <!-- Centered Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-navy tracking-[-0.035em] leading-[1.08] max-w-3xl mx-auto">
+          The assessment platform for high-stakes JEE prep
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-[17px] text-slate-500 max-w-xl mx-auto mt-5 leading-relaxed">
+          Realistic mocks that mirror the JEE Main CBT &amp; OMR with instant +4 / &minus;1 grading and group leaderboards.
+        </p>
+
+        <!-- Dual CTAs with Signature Square Arrow Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mt-8">
+          <button onclick="scrollToLibrary()" class="group inline-flex items-center gap-3 pl-5 pr-2.5 py-2.5 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold shadow-sm transition">
+            <span>Start Mock Test</span>
+            <span class="w-6 h-6 rounded-[5px] bg-white text-navy inline-flex items-center justify-center text-xs group-hover:translate-x-0.5 transition">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </button>
+
+          <button onclick="openAdmin()" class="group inline-flex items-center gap-3 pl-5 pr-2.5 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-navy text-sm font-semibold shadow-2xs transition">
+            <span>Upload Paper (Admin)</span>
+            <span class="w-6 h-6 rounded-[5px] bg-navy text-white inline-flex items-center justify-center text-xs group-hover:translate-x-0.5 transition">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </button>
+        </div>
+
+        <!-- Dark Slate/Navy Showcase Frame with Floating Live Dashboard Window -->
+        <div class="mt-12 sm:mt-14 max-w-5xl mx-auto showcase-frame rounded-t-2xl pt-8 sm:pt-10 px-4 sm:px-10 pb-0 shadow-2xl border border-slate-800/60 overflow-hidden">
+          <div class="bg-[#F9FAFB] rounded-t-xl border border-slate-300/60 shadow-2xl overflow-hidden text-left">
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[300px]">
+              <!-- Left Mini-Sidebar -->
+              <aside class="hidden md:flex md:col-span-3 bg-white border-r border-slate-200/90 p-4 flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                    <span class="font-bold text-sm text-navy tracking-tight">nanga 6 peru</span>
+                    <span class="w-5 h-5 rounded border border-slate-200 text-slate-400 flex items-center justify-center text-[10px]">
+                      <i class="fa-solid fa-angles-left"></i>
+                    </span>
+                  </div>
+                  <div class="space-y-1 text-xs font-medium text-slate-600">
+                    <button onclick="scrollToLibrary()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-slate-50 text-left">
+                      <i class="fa-regular fa-compass text-slate-400 w-3.5"></i> Dashboard
+                    </button>
+                    <button onclick="scrollToLibrary()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md bg-slate-100 text-navy font-semibold text-left">
+                      <i class="fa-regular fa-file-lines text-navy w-3.5"></i> Practice Tests
+                    </button>
+                    <button onclick="switchView('leaderboard')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-slate-50 text-left">
+                      <i class="fa-solid fa-trophy text-slate-400 w-3.5"></i> Leaderboard
+                    </button>
+                    <button onclick="openAdmin()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md hover:bg-slate-50 text-left">
+                      <i class="fa-solid fa-shield-halved text-slate-400 w-3.5"></i> Admin
+                    </button>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-400">
+                  JEE CBT Engine &bull; Ready
+                </div>
+              </aside>
+
+              <!-- Main Pane inside Showcase -->
+              <div class="md:col-span-9 p-4 sm:p-5 bg-[#F8F9FB]">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200/80">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-bold text-sm sm:text-base text-navy">Practice Tests</span>
+                    <span id="showcase-count-badge" class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-700 font-mono text-xs font-semibold">1</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-600">
+                      nanga 6 peru Library <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+                    </span>
+                  </div>
+                  <button onclick="openAdmin()" class="text-xs font-semibold text-bannerBlue hover:underline">+ Add Paper</button>
+                </div>
+
+                <!-- Live Clickable Test Cards inside Hero Showcase -->
+                <div id="showcase-tests-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3-COLUMN ROUNDED STAT CARDS SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="bg-[#F6F7F9] border border-[#E8EAEE] rounded-2xl py-8 px-6 text-center">
+          <div id="stat-tests" class="text-4xl sm:text-[42px] font-extrabold text-navy tracking-tight">1</div>
+          <div class="text-sm font-medium text-slate-500 mt-2">Mock papers uploaded</div>
+        </div>
+        <div class="bg-[#F6F7F9] border border-[#E8EAEE] rounded-2xl py-8 px-6 text-center">
+          <div id="stat-attempts" class="text-4xl sm:text-[42px] font-extrabold text-navy tracking-tight">0</div>
+          <div class="text-sm font-medium text-slate-500 mt-2">Tests attempted by group</div>
+        </div>
+        <div class="bg-[#F6F7F9] border border-[#E8EAEE] rounded-2xl py-8 px-6 text-center">
+          <div id="stat-top-score" class="text-4xl sm:text-[42px] font-extrabold text-navy tracking-tight">&mdash;</div>
+          <div class="text-sm font-medium text-slate-500 mt-2">Top score recorded</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIGNATURE INTERACTIVE SEMI-CIRCULAR ARC MOTION GRAPHIC ("HOW IT WORKS") -->
+    <section id="workflow-section" class="py-12 sm:py-20 bg-white overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-500">
+            How It Works
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mt-3">
+            Built for real JEE test day
+          </h2>
+        </div>
+
+        <!-- Desktop Interactive Semi-Circular Arc Diagram -->
+        <div class="hidden md:block relative w-full max-w-[920px] h-[460px] mx-auto select-none">
+          <!-- Outer Subtle Arc SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 920 460" fill="none">
+            <!-- Outer circular arc -->
+            <path d="M 70 430 A 390 390 0 0 1 850 430" stroke="#E2E8F0" stroke-width="1.5" />
+            <!-- Soft shaded inner semi-circle dome -->
+            <path d="M 190 460 A 270 270 0 0 1 730 460 Z" fill="url(#domeGrad)" />
+            <defs>
+              <linearGradient id="domeGrad" x1="460" y1="190" x2="460" y2="460" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F1F5F9" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Animated Glowing Purple Dot Orbiting the Arc -->
+          <div id="arc-orbit-dot" class="orbit-dot absolute w-3.5 h-3.5 rounded-full bg-[#A855F7] -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none"></div>
+
+          <!-- 5 Step Nodes Positioned Along the Arc -->
+          <div id="arc-nodes-container" class="absolute inset-0 z-10"></div>
+
+          <!-- Center Dome Active Step Content -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[420px] text-center z-10 px-4">
+            <div id="arc-center-content" class="arc-content-anim flex flex-col items-center">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile / Tablet Clean Interactive Stepper Fallback -->
+        <div class="md:hidden space-y-4">
+          <div id="mobile-arc-pills" class="flex items-center justify-center gap-2 flex-wrap"></div>
+          <div id="mobile-arc-card" class="bg-[#F6F7F9] border border-[#E8EAEE] rounded-2xl p-6 text-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LIVE MOCK TEST LIBRARY SECTION -->
+    <section id="library-section" class="bg-[#F8F9FB] border-t border-slate-200/80 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Mock Test Library</h2>
+            <p class="text-sm text-slate-500 mt-1">Select any uploaded paper to launch the timed split-screen CBT exam.</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="switchView('leaderboard')" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-navy transition">
+              View Leaderboard
+            </button>
+            <button onclick="openAdmin()" class="px-4 py-2 rounded-lg bg-navy hover:bg-navySoft text-white text-xs sm:text-sm font-semibold transition">
+              + Upload Paper
+            </button>
+          </div>
+        </div>
+
+        <div id="tests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: GROUP LEADERBOARD ==================== -->
+  <section id="view-leaderboard" class="view hidden bg-[#F8F9FB] flex-1 py-12 sm:py-16 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Group Leaderboard</h2>
+          <p class="text-sm text-slate-500 mt-1">Real-time ranks for nanga 6 peru sorted by Score, Accuracy, and Time.</p>
+        </div>
+        <select id="lb-filter" onchange="renderLeaderboard()" class="w-full sm:w-64 px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm font-medium text-navy focus:outline-none focus:border-navy">
+          <option value="all">All Mock Tests</option>
+        </select>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#F6F7F9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-5 py-3.5">Rank</th>
+                <th class="px-5 py-3.5">Student</th>
+                <th class="px-5 py-3.5">Mock Test</th>
+                <th class="px-5 py-3.5">Score</th>
+                <th class="px-5 py-3.5">Correct / Wrong</th>
+                <th class="px-5 py-3.5">Accuracy</th>
+                <th class="px-5 py-3.5">Time</th>
+                <th class="px-5 py-3.5 text-right">Analysis</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: SCORECARD & ANALYSIS ==================== -->
+  <section id="view-result" class="view hidden bg-[#F8F9FB] flex-1 py-12 sm:py-16 fade-in">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span id="res-test-badge" class="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-bold text-navy">Mock Test</span>
+          <h2 id="res-title" class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mt-2">Scorecard &amp; Analysis</h2>
+          <p id="res-meta" class="text-sm text-slate-500 mt-1"></p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchView('dashboard')" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-sm font-semibold text-navy transition">Back to Tests</button>
+          <button onclick="switchView('leaderboard')" class="px-4 py-2.5 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold transition">Leaderboard</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Final Score</div>
+          <div id="res-score" class="font-mono text-3xl font-bold text-navy mt-1.5">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Correct</div>
+          <div id="res-correct" class="font-mono text-3xl font-bold text-emerald-600 mt-1.5">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Incorrect</div>
+          <div id="res-wrong" class="font-mono text-3xl font-bold text-red-500 mt-1.5">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Accuracy</div>
+          <div id="res-accuracy" class="font-mono text-3xl font-bold text-navy mt-1.5">0%</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-bold text-base text-navy">Question-by-Question Answer Key Match</h3>
+          <span class="text-xs text-slate-400 font-medium">Auto-graded</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#F6F7F9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-5 py-3">Q. No.</th>
+                <th class="px-5 py-3">Your Answer</th>
+                <th class="px-5 py-3">Official Key</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Marks</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: ADMIN PORTAL ==================== -->
+  <section id="view-admin" class="view hidden bg-[#F8F9FB] flex-1 py-12 sm:py-16 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Admin Portal</h2>
+          <p class="text-sm text-slate-500 mt-1">Upload question paper PDFs and answer keys for nanga 6 peru.</p>
+        </div>
+        <button onclick="lockAdmin()" class="self-start sm:self-auto px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-navy transition">
+          <i class="fa-solid fa-lock mr-1.5 text-xs"></i> Lock Admin
+        </button>
+      </div>
+
+      <!-- Create Mock Test Form -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
+        <h3 class="font-bold text-lg text-navy mb-6">Upload New Mock Test</h3>
+        <form id="create-test-form" onsubmit="handleCreateTest(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label class="block text-xs font-semibold text-navy mb-1.5">Test Title *</label>
+              <input type="text" id="adm-title" required placeholder="e.g., JEE Main Full Mock #02" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1.5">Duration (Minutes) *</label>
+              <input type="number" id="adm-duration" value="180" min="1" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1.5">Correct Marks (+)</label>
+              <input type="number" id="adm-pos" value="4" step="any" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1.5">Wrong Penalty (&minus;)</label>
+              <input type="number" id="adm-neg" value="1" min="0" step="any" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1.5">Question Paper (PDF Upload)</label>
+            <div onclick="document.getElementById('adm-pdf').click()" class="border-2 border-dashed border-slate-300 hover:border-navy hover:bg-slate-50 bg-[#F8F9FB] rounded-xl p-6 text-center cursor-pointer transition">
+              <input type="file" id="adm-pdf" accept="application/pdf" class="hidden" onchange="updatePdfLabel()" />
+              <div id="adm-pdf-label" class="text-sm font-semibold text-navy">Click to upload Question Paper PDF</div>
+              <div class="text-xs text-slate-500 mt-1">Persisted in browser IndexedDB (works offline, no localStorage size limit)</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1.5">Answer Key (Paste or Import .txt / .csv) *</label>
+            <textarea id="adm-key" rows="5" required placeholder="Paste formats like:&#10;1: A, 2: C, 3: 42, 4: B&#10;OR one per line:&#10;1 A&#10;2 C&#10;3 42" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:border-navy"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:underline cursor-pointer">
+                <input type="file" id="adm-key-file" accept=".txt,.csv" class="hidden" onchange="importKeyFile(event)" />
+                <i class="fa-solid fa-file-import"></i> Import Answer Key File (.txt / .csv)
+              </label>
+              <span id="adm-key-count" class="font-mono text-xs font-medium text-slate-500">0 questions parsed</span>
+            </div>
+          </div>
+
+          <button type="submit" class="inline-flex items-center gap-3 pl-5 pr-2.5 py-2.5 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold transition">
+            <span>Publish Mock Test</span>
+            <span class="w-6 h-6 rounded-[5px] bg-white text-navy inline-flex items-center justify-center text-xs">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Published Tests Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+          <h3 class="font-bold text-base text-navy">Published Mock Tests</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#F6F7F9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-6 py-3">Test Title</th>
+                <th class="px-6 py-3">Questions</th>
+                <th class="px-6 py-3">Duration</th>
+                <th class="px-6 py-3">PDF Attached</th>
+                <th class="px-6 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. DEEP DARK NAVY FOOTER (#0B1221) ==================== -->
+  <footer class="bg-navy text-white border-t border-slate-800/80 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Platform</h4>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li><button onclick="switchView('dashboard')" class="hover:text-bannerBlue transition">Home</button></li>
+            <li><button onclick="scrollToWorkflow()" class="hover:text-bannerBlue transition">How It Works</button></li>
+            <li><button onclick="scrollToLibrary()" class="hover:text-bannerBlue transition">Mock Test Library</button></li>
+            <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">Group Leaderboard</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Mock Tests</h4>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li><button onclick="startExam('demo_jee_mock_01')" class="hover:text-bannerBlue transition">JEE Main Demo Mock #01</button></li>
+            <li><button onclick="scrollToLibrary()" class="hover:text-bannerBlue transition">Split-Screen PDF + OMR</button></li>
+            <li><button onclick="scrollToLibrary()" class="hover:text-bannerBlue transition">Numerical &amp; MCQ Support</button></li>
+            <li><button onclick="scrollToLibrary()" class="hover:text-bannerBlue transition">Instant +4 / &minus;1 Grading</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Group</h4>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li><button onclick="openNameModal()" class="hover:text-bannerBlue transition">Switch Student Profile</button></li>
+            <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">nanga 6 peru Ranks</button></li>
+            <li><button onclick="switchView('leaderboard')" class="hover:text-bannerBlue transition">Accuracy Analytics</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Admin</h4>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li><button onclick="openAdmin()" class="hover:text-bannerBlue transition">Admin Portal</button></li>
+            <li><button onclick="openAdmin()" class="hover:text-bannerBlue transition">Upload Question PDF</button></li>
+            <li><button onclick="openAdmin()" class="hover:text-bannerBlue transition">Import Answer Key</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="font-bold text-white text-sm">nanga 6 peru</div>
+        <div>&copy; 2026 nanga 6 peru &bull; JEE Mock Test &amp; Online OMR Platform</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FULL-SCREEN SPLIT-SCREEN JEE CBT / OMR ENGINE ==================== -->
+  <div id="exam-view" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col">
+    <!-- Exam Top Bar -->
+    <div class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="confirmExitExam()" title="Exit Exam" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+        </button>
+        <div class="min-w-0">
+          <div id="exam-title" class="font-bold text-sm sm:text-base text-navy truncate">Mock Test</div>
+          <div id="exam-candidate" class="text-xs text-slate-500 truncate">Candidate</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="exam-timer" class="px-3.5 py-1.5 rounded-lg bg-navy text-white font-mono text-sm sm:text-base font-bold tracking-wider">03:00:00</div>
+        <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+          Submit Test
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="lg:hidden flex bg-white border-b border-slate-200 px-3 py-2 gap-2 shrink-0">
+      <button id="mob-tab-paper" onclick="switchExamMobilePane('paper')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white">Question Paper</button>
+      <button id="mob-tab-omr" onclick="switchExamMobilePane('omr')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Online OMR</button>
+    </div>
+
+    <!-- Split Body -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <!-- Left Pane: PDF / Demo Paper -->
+      <div id="exam-paper-pane" class="lg:col-span-8 bg-slate-700 border-r border-slate-200 overflow-y-auto h-full"></div>
+
+      <!-- Right Pane: NTA Online OMR -->
+      <div id="exam-omr-pane" class="hidden lg:flex lg:col-span-4 bg-white flex-col h-full overflow-hidden">
+        <div class="p-5 border-b border-slate-200 shrink-0">
+          <div class="flex items-center justify-between mb-4">
+            <span id="omr-q-label" class="font-bold text-base text-navy">Question 1 of 10</span>
+            <span id="omr-q-type" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-navy text-xs font-semibold border border-slate-200">Single Choice MCQ</span>
+          </div>
+
+          <div id="omr-mcq-grid" class="grid grid-cols-2 gap-2.5 mb-5">
+            <button onclick="selectOption('A')" data-opt="A" class="omr-opt py-3 rounded-lg border-2 border-slate-200 bg-white hover:border-navy font-bold text-base text-navy transition">A</button>
+            <button onclick="selectOption('B')" data-opt="B" class="omr-opt py-3 rounded-lg border-2 border-slate-200 bg-white hover:border-navy font-bold text-base text-navy transition">B</button>
+            <button onclick="selectOption('C')" data-opt="C" class="omr-opt py-3 rounded-lg border-2 border-slate-200 bg-white hover:border-navy font-bold text-base text-navy transition">C</button>
+            <button onclick="selectOption('D')" data-opt="D" class="omr-opt py-3 rounded-lg border-2 border-slate-200 bg-white hover:border-navy font-bold text-base text-navy transition">D</button>
+          </div>
+
+          <div id="omr-num-box" class="hidden mb-5">
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Enter Numerical Answer</label>
+            <input type="text" id="omr-num-input" inputmode="decimal" oninput="setNumericalAnswer(this.value)" placeholder="e.g., 42 or 3.14" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-slate-300 font-mono text-base font-bold focus:outline-none focus:border-navy" />
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="saveAndNext()" class="flex-1 py-2.5 px-3 rounded-lg bg-navy hover:bg-navySoft text-white text-xs font-semibold transition">Save &amp; Next</button>
+            <button onclick="markForReview()" class="py-2.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition">Mark Review</button>
+            <button onclick="clearResponse()" class="py-2.5 px-3 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition">Clear</button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 bg-[#F8F9FB]">
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500"></span> Not Answered</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600"></span> Marked Review</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-slate-300"></span> Not Visited</span>
+          </div>
+          <div id="omr-palette" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & TOAST ==================== -->
+  <!-- Student Name Modal -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 w-full max-w-sm p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg text-navy">Switch Student Profile</h3>
+        <button onclick="closeModal('name-modal')" class="text-slate-400 hover:text-navy"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="squad-presets" class="grid grid-cols-2 gap-2 mb-4"></div>
+      <div class="pt-3 border-t border-slate-100">
+        <label class="block text-xs font-semibold text-slate-500 mb-1.5">Or enter custom name</label>
+        <div class="flex gap-2">
+          <input id="custom-name-input" type="text" placeholder="Your name..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" onkeydown="if(event.key==='Enter') saveCustomName()" />
+          <button onclick="saveCustomName()" class="px-4 py-2 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Passcode Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 w-full max-w-sm p-6 shadow-xl fade-in">
+      <h3 class="font-bold text-lg text-navy">Admin Portal Access</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Enter passcode to upload papers. (Default: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-navy">nanga6</code>)</p>
+      <input id="admin-pass-input" type="password" placeholder="Enter passcode" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy" onkeydown="if(event.key==='Enter') verifyAdmin()" />
+      <p id="admin-pass-err" class="hidden text-xs font-medium text-red-600 mt-2">Incorrect passcode. Try again.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeModal('admin-modal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
+        <button onclick="verifyAdmin()" class="px-4 py-2 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 w-full max-w-sm p-6 shadow-xl fade-in">
+      <h3 id="confirm-title" class="font-bold text-lg text-navy">Confirm Action</h3>
+      <p id="confirm-msg" class="text-sm text-slate-500 mt-1.5"></p>
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy text-white px-4 py-3 rounded-lg shadow-lg text-sm font-medium flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Done</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const ADMIN_PASSCODE = 'nanga6';
+    const LS_TESTS = 'nanga6peru_tests_v2';
+    const LS_SUBS = 'nanga6peru_subs_v2';
+    const LS_USER = 'nanga6peru_user_v2';
+    const SQUAD_PRESETS = ['Arun', 'Karthik', 'Praveen', 'Vikram', 'Surya', 'Deepak'];
+
+    // Pre-loaded Demo Mock Test (10 sample JEE questions: 8 MCQs + 2 Numericals)
+    const DEMO_TEST = {
+      id: 'demo_jee_mock_01',
+      title: 'JEE Main Demo Mock #01',
+      duration: 30,
+      marksPos: 4,
+      marksNeg: 1,
+      qCount: 10,
+      hasPdf: false,
+      createdAt: Date.now(),
+      answerKey: { 1: 'B', 2: 'C', 3: 'A', 4: 'D', 5: 'A', 6: 'B', 7: 'C', 8: 'D', 9: '12', 10: '5' },
+      demoQuestions: [
+        { q: 1, sub: 'Physics', text: 'A particle moves with uniform acceleration. Its velocity increases from 10 m/s to 30 m/s in 4 seconds. Find its acceleration.', opts: ['2.5 m/s²', '5 m/s²', '10 m/s²', '20 m/s²'] },
+        { q: 2, sub: 'Physics', text: 'Which of the following physical quantities is dimensionless?', opts: ['Torque', 'Impulse', 'Strain', 'Momentum'] },
+        { q: 3, sub: 'Physics', text: 'Two resistors of 6 Ω each are connected in parallel. The equivalent resistance is:', opts: ['3 Ω', '6 Ω', '12 Ω', '1 Ω'] },
+        { q: 4, sub: 'Chemistry', text: 'What is the pH of a 0.001 M HCl solution at 25°C (complete dissociation)?', opts: ['1', '2', '4', '3'] },
+        { q: 5, sub: 'Chemistry', text: 'Which atomic orbital has a dumbbell shape?', opts: ['p-orbital', 's-orbital', 'd-orbital', 'f-orbital'] },
+        { q: 6, sub: 'Chemistry', text: 'The hybridization of carbon in methane (CH₄) is:', opts: ['sp', 'sp³', 'sp²', 'dsp²'] },
+        { q: 7, sub: 'Maths', text: 'The derivative of sin(x) with respect to x is:', opts: ['-cos(x)', 'tan(x)', 'cos(x)', '-sin(x)'] },
+        { q: 8, sub: 'Maths', text: 'If det(A) = 5 for a 2×2 matrix A, then what is det(2A)?', opts: ['5', '10', '15', '20'] },
+        { q: 9, sub: 'Maths', num: true, text: 'Numerical Value: Evaluate ∫₀³ 2x dx + 3.' },
+        { q: 10, sub: 'Physics', num: true, text: 'Numerical Value: A force of 25 N acts on a 5 kg block. Find its acceleration (in m/s²).' }
+      ]
+    };
+
+    // 5 Steps for the Signature EdisonOS Semi-Circular Arc Motion Graphic
+    const ARC_STEPS = [
+      {
+        num: '01',
+        label: 'Upload Paper & Key',
+        title: 'Upload Paper & Key',
+        desc: 'Admin uploads any JEE question paper PDF and pastes or imports the official answer key in seconds.',
+        cta: 'Open Admin Portal',
+        action: () => openAdmin(),
+        // Arc coordinates on 920x460 canvas (center 460,430, radius 390)
+        dotX: 70, dotY: 430,
+        nodeLeft: '6%', nodeTop: '78%'
+      },
+      {
+        num: '02',
+        label: 'Launch Split-Screen CBT',
+        title: 'Launch Split-Screen CBT',
+        desc: 'Read the question paper PDF on the left and mark MCQs or Numerical answers on the NTA OMR on the right.',
+        cta: 'Start Demo Mock',
+        action: () => startExam('demo_jee_mock_01'),
+        dotX: 184, dotY: 154,
+        nodeLeft: '19%', nodeTop: '34%'
+      },
+      {
+        num: '03',
+        label: 'Instant +4 / −1 Grading',
+        title: 'Instant +4 / −1 Grading',
+        desc: 'Automatically matches every MCQ and Numerical response against the official key the moment you submit.',
+        cta: 'Try a Mock Test',
+        action: () => scrollToLibrary(),
+        dotX: 460, dotY: 40,
+        nodeLeft: '50%', nodeTop: '11%'
+      },
+      {
+        num: '04',
+        label: 'Question-by-Question Review',
+        title: 'Question-by-Question Review',
+        desc: 'Spot silly mistakes immediately with a full answer-key comparison table, accuracy %, and time taken.',
+        cta: 'View Mock Library',
+        action: () => scrollToLibrary(),
+        dotX: 736, dotY: 154,
+        nodeLeft: '81%', nodeTop: '34%'
+      },
+      {
+        num: '05',
+        label: 'Group Leaderboard',
+        title: 'Group Leaderboard',
+        desc: 'Compare scores, accuracy, and speed across all 6 friends in nanga 6 peru in real time.',
+        cta: 'View Leaderboard',
+        action: () => switchView('leaderboard'),
+        dotX: 850, dotY: 430,
+        nodeLeft: '94%', nodeTop: '78%'
+      }
+    ];
+
+    let activeArcIndex = 0;
+    let arcInterval = null;
+    let adminUnlocked = false;
+    let activeTest = null;
+    let examState = { currentQ: 1, answers: {}, status: {}, remainingSec: 0, startedAt: 0, timerId: null, pdfUrl: null };
+
+    /* ==================== Interactive Semi-Circular Arc Stepper ==================== */
+    function renderArcStepper() {
+      const container = document.getElementById('arc-nodes-container');
+      const mobilePills = document.getElementById('mobile-arc-pills');
+
+      container.innerHTML = ARC_STEPS.map((s, i) => {
+        const isActive = i === activeArcIndex;
+        return `
+          <button onclick="selectArcStep(${i}, true)" style="left:${s.nodeLeft}; top:${s.nodeTop};" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 group cursor-pointer focus:outline-none">
+            <span class="w-8 h-8 rounded-md font-mono text-xs font-bold flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-navy text-white shadow-md scale-110' : 'bg-[#F3F4F6] text-slate-400 group-hover:text-navy'}">
+              ${s.num}
+            </span>
+            <span class="px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-300 ${isActive ? 'bg-navy text-white shadow-md' : 'bg-[#F3F4F6] text-slate-400 group-hover:text-navy'}">
+              ${s.label}
+            </span>
+          </button>`;
+      }).join('');
+
+      // Position glowing purple orbit dot
+      const step = ARC_STEPS[activeArcIndex];
+      const dot = document.getElementById('arc-orbit-dot');
+      dot.style.left = `${(step.dotX / 920) * 100}%`;
+      dot.style.top = `${(step.dotY / 460) * 100}%`;
+
+      // Update center dome content with smooth animation
+      const center = document.getElementById('arc-center-content');
+      center.classList.remove('arc-content-anim');
+      void center.offsetWidth; // trigger reflow
+      center.classList.add('arc-content-anim');
+      center.innerHTML = `
+        <span class="w-9 h-9 rounded-lg bg-navy text-white font-mono text-xs font-bold inline-flex items-center justify-center shadow-sm mb-3">
+          ${step.num}
+        </span>
+        <h3 class="text-2xl sm:text-[28px] font-extrabold text-navy tracking-tight leading-tight">
+          ${step.title}
+        </h3>
+        <p class="text-sm text-slate-500 mt-2.5 leading-relaxed max-w-sm">
+          ${step.desc}
+        </p>
+        <button onclick="ARC_STEPS[${activeArcIndex}].action()" class="mt-5 group inline-flex items-center gap-3 pl-4 pr-2 py-2 rounded-lg bg-navy hover:bg-navySoft text-white text-xs font-semibold shadow-sm transition">
+          <span>${step.cta}</span>
+          <span class="w-5 h-5 rounded-[4px] bg-white text-navy inline-flex items-center justify-center text-[10px] group-hover:translate-x-0.5 transition">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </button>
+      `;
+
+      // Mobile stepper
+      mobilePills.innerHTML = ARC_STEPS.map((s, i) => `
+        <button onclick="selectArcStep(${i}, true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${i === activeArcIndex ? 'bg-navy text-white' : 'bg-slate-100 text-slate-500'}">
+          ${s.num}
+        </button>
+      `).join('');
+
+      document.getElementById('mobile-arc-card').innerHTML = `
+        <span class="w-9 h-9 rounded-lg bg-navy text-white font-mono text-xs font-bold inline-flex items-center justify-center mb-3">${step.num}</span>
+        <h3 class="text-xl font-extrabold text-navy">${step.title}</h3>
+        <p class="text-sm text-slate-500 mt-2">${step.desc}</p>
+        <button onclick="ARC_STEPS[${activeArcIndex}].action()" class="mt-4 inline-flex items-center gap-2.5 pl-4 pr-2 py-2 rounded-lg bg-navy text-white text-xs font-semibold">
+          <span>${step.cta}</span>
+          <span class="w-5 h-5 rounded bg-white text-navy inline-flex items-center justify-center text-[10px]"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      `;
+    }
+
+    function selectArcStep(index, pauseAuto = false) {
+      activeArcIndex = index;
+      renderArcStepper();
+      if (pauseAuto && arcInterval) {
+        clearInterval(arcInterval);
+        arcInterval = null;
+      }
+    }
+
+    function startArcAutoCycle() {
+      if (arcInterval) clearInterval(arcInterval);
+      arcInterval = setInterval(() => {
+        activeArcIndex = (activeArcIndex + 1) % ARC_STEPS.length;
+        renderArcStepper();
+      }, 4500);
+    }
+
+    /* ==================== IndexedDB for PDF Storage ==================== */
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('nanga6peru_pdfs_db', 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains('pdfs')) req.result.createObjectStore('pdfs');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePdfBlob(id, file) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('pdfs', 'readwrite');
+        tx.objectStore('pdfs').put(file, id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getPdfBlob(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('pdfs', 'readonly');
+        const req = tx.objectStore('pdfs').get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deletePdfBlob(id) {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('pdfs', 'readwrite');
+        tx.objectStore('pdfs').delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    /* ==================== Storage Helpers ==================== */
+    function getTests() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_TESTS));
+        if (Array.isArray(raw) && raw.length > 0) return raw;
+      } catch {}
+      localStorage.setItem(LS_TESTS, JSON.stringify([DEMO_TEST]));
+      return [DEMO_TEST];
+    }
+    const saveTests = (arr) => localStorage.setItem(LS_TESTS, JSON.stringify(arr));
+
+    function getSubs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LS_SUBS));
+        return Array.isArray(raw) ? raw : [];
+      } catch { return []; }
+    }
+    const saveSubs = (arr) => localStorage.setItem(LS_SUBS, JSON.stringify(arr));
+    const getUser = () => localStorage.getItem(LS_USER) || 'Arun';
+
+    /* ==================== UI Utilities ==================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function openConfirm(title, msg, onConfirm, okText = 'Confirm', okClasses = 'bg-navy hover:bg-navySoft') {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      const btn = document.getElementById('confirm-ok-btn');
+      btn.textContent = okText;
+      btn.className = `px-4 py-2 rounded-lg text-white text-sm font-semibold transition ${okClasses}`;
+      btn.onclick = () => { closeModal('confirm-modal'); onConfirm(); };
+      openModal('confirm-modal');
+    }
+
+    function toggleMobileMenu(force) {
+      const m = document.getElementById('mobile-menu');
+      if (typeof force === 'boolean') m.classList.toggle('hidden', !force);
+      else m.classList.toggle('hidden');
+    }
+
+    function scrollToLibrary() {
+      switchView('dashboard');
+      setTimeout(() => document.getElementById('library-section').scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    function scrollToWorkflow() {
+      switchView('dashboard');
+      setTimeout(() => document.getElementById('workflow-section').scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    /* ==================== Student Profile Switcher ==================== */
+    function updateStudentUI() {
+      document.getElementById('nav-student-name').textContent = getUser();
+    }
+
+    function openNameModal() {
+      const cur = getUser();
+      document.getElementById('squad-presets').innerHTML = SQUAD_PRESETS.map(name => `
+        <button onclick="setStudentName('${name}')" class="px-3 py-2 rounded-lg border text-sm font-semibold transition ${name === cur ? 'bg-navy text-white border-navy' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-navy'}">
+          ${name}
+        </button>
+      `).join('');
+      document.getElementById('custom-name-input').value = '';
+      openModal('name-modal');
+    }
+
+    function setStudentName(name) {
+      localStorage.setItem(LS_USER, name);
+      updateStudentUI();
+      closeModal('name-modal');
+      showToast(`Switched profile to ${name}`);
+    }
+
+    function saveCustomName() {
+      const val = document.getElementById('custom-name-input').value.trim();
+      if (val) setStudentName(val);
+    }
+
+    /* ==================== Navigation ==================== */
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`view-${name}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const active = link.dataset.nav === name;
+        link.className = active
+          ? 'nav-link font-semibold text-navy transition'
+          : 'nav-link font-medium text-slate-600 hover:text-navy transition';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'leaderboard') renderLeaderboard();
+      if (name === 'admin') renderAdminTable();
+    }
+
+    /* ==================== Admin Portal ==================== */
+    function openAdmin() {
+      if (adminUnlocked) {
+        switchView('admin');
+      } else {
+        document.getElementById('admin-pass-input').value = '';
+        document.getElementById('admin-pass-err').classList.add('hidden');
+        openModal('admin-modal');
+        setTimeout(() => document.getElementById('admin-pass-input').focus(), 60);
+      }
+    }
+
+    function verifyAdmin() {
+      if (document.getElementById('admin-pass-input').value === ADMIN_PASSCODE) {
+        adminUnlocked = true;
+        closeModal('admin-modal');
+        switchView('admin');
+        showToast('Admin Portal unlocked');
+      } else {
+        document.getElementById('admin-pass-err').classList.remove('hidden');
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      switchView('dashboard');
+      showToast('Admin Portal locked');
+    }
+
+    function parseAnswerKey(raw) {
+      const key = {};
+      const chunks = raw.replace(/;/g, '\n').replace(/,/g, '\n').split('\n');
+      for (const line of chunks) {
+        const clean = line.trim();
+        if (!clean) continue;
+        const m = clean.match(/^(?:q\.?\s*)?(\d+)\s*[:.\-\s]\s*([a-dA-D]|-?\d+(?:\.\d+)?)$/);
+        if (m) key[Number(m[1])] = m[2].toUpperCase();
+      }
+      return key;
+    }
+
+    document.getElementById('adm-key').addEventListener('input', (e) => {
+      const count = Object.keys(parseAnswerKey(e.target.value)).length;
+      document.getElementById('adm-key-count').textContent = `${count} questions parsed`;
+    });
+
+    function importKeyFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('adm-key').value = reader.result;
+        document.getElementById('adm-key').dispatchEvent(new Event('input'));
+        showToast(`Imported ${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    function updatePdfLabel() {
+      const file = document.getElementById('adm-pdf').files[0];
+      document.getElementById('adm-pdf-label').textContent = file
+        ? `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`
+        : 'Click to upload Question Paper PDF';
+    }
+
+    async function handleCreateTest(e) {
+      e.preventDefault();
+      const title = document.getElementById('adm-title').value.trim();
+      const duration = Number(document.getElementById('adm-duration').value) || 180;
+      const marksPos = Number(document.getElementById('adm-pos').value);
+      const marksNeg = Number(document.getElementById('adm-neg').value);
+      const answerKey = parseAnswerKey(document.getElementById('adm-key').value);
+      const qCount = Object.keys(answerKey).length;
+
+      if (qCount === 0) {
+        showToast('No valid answers parsed. Use format like 1:A, 2:C, 3:42');
+        return;
+      }
+
+      const id = 'test_' + Date.now();
+      const pdfFile = document.getElementById('adm-pdf').files[0];
+      let hasPdf = false;
+      if (pdfFile) {
+        await savePdfBlob(id, pdfFile);
+        hasPdf = true;
+      }
+
+      const tests = getTests();
+      tests.unshift({ id, title, duration, marksPos, marksNeg, answerKey, qCount, hasPdf, createdAt: Date.now() });
+      saveTests(tests);
+
+      e.target.reset();
+      document.getElementById('adm-pdf-label').textContent = 'Click to upload Question Paper PDF';
+      document.getElementById('adm-key-count').textContent = '0 questions parsed';
+      renderAdminTable();
+      showToast(`Published "${title}" (${qCount} questions)`);
+    }
+
+    function confirmDeleteTest(id, title) {
+      openConfirm('Delete Mock Test?', `Remove "${title}" and its stored PDF permanently?`, async () => {
+        await deletePdfBlob(id);
+        saveTests(getTests().filter(t => t.id !== id));
+        renderAdminTable();
+        showToast('Mock test deleted');
+      }, 'Delete', 'bg-red-600 hover:bg-red-700');
+    }
+
+    function renderAdminTable() {
+      const tests = getTests();
+      const tbody = document.getElementById('adm-tbody');
+      if (!tests.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-slate-400">No tests published yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = tests.map(t => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="px-6 py-3.5 font-semibold text-navy">${escapeHtml(t.title)}</td>
+          <td class="px-6 py-3.5 font-mono text-slate-600">${t.qCount}</td>
+          <td class="px-6 py-3.5 font-mono text-slate-600">${t.duration}m</td>
+          <td class="px-6 py-3.5">
+            ${t.hasPdf
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">PDF Ready</span>'
+              : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-semibold">Built-in / OMR</span>'}
+          </td>
+          <td class="px-6 py-3.5 text-right space-x-2">
+            <button onclick="startExam('${t.id}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-navy transition">Test Run</button>
+            <button onclick="confirmDeleteTest('${t.id}', '${escapeHtml(t.title).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-semibold text-red-600 transition">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ==================== Dashboard & Hero Showcase ==================== */
+    function renderDashboard() {
+      const tests = getTests();
+      const subs = getSubs();
+
+      document.getElementById('stat-tests').textContent = tests.length;
+      document.getElementById('stat-attempts').textContent = subs.length;
+      document.getElementById('stat-top-score').textContent = subs.length ? Math.max(...subs.map(s => s.score)) : '—';
+      document.getElementById('showcase-count-badge').textContent = tests.length;
+
+      // Render top 4 clickable tests inside Hero Showcase Preview
+      document.getElementById('showcase-tests-list').innerHTML = tests.slice(0, 4).map(t => `
+        <div onclick="startExam('${t.id}')" class="bg-white rounded-lg border border-slate-200/90 hover:border-navy p-3.5 cursor-pointer transition group">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.hasPdf ? 'PDF + OMR' : 'Demo CBT'}</span>
+            <span class="font-mono text-[11px] text-slate-400">${t.duration}m</span>
+          </div>
+          <div class="font-bold text-xs sm:text-sm text-navy group-hover:text-bannerBlue truncate transition">${escapeHtml(t.title)}</div>
+          <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-mono">
+            <span>${t.qCount} Qs &bull; +${t.marksPos}/&minus;${t.marksNeg}</span>
+            <span class="font-sans font-semibold text-navy group-hover:translate-x-0.5 transition">Launch &rarr;</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Render full Mock Test Library Grid
+      document.getElementById('tests-grid').innerHTML = tests.map(t => `
+        <div class="bg-white rounded-2xl border border-slate-200 hover:border-navy p-6 flex flex-col gap-4 shadow-2xs hover:shadow-md transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-navy text-xs font-bold">JEE CBT</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold ${t.hasPdf ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 text-slate-600 border border-slate-200'}">
+              ${t.hasPdf ? 'PDF Attached' : (t.demoQuestions ? 'Demo Paper' : 'OMR Only')}
+            </span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-navy leading-snug">${escapeHtml(t.title)}</h3>
+            <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500 mt-3 pt-3 border-t border-slate-100">
+              <span>${t.qCount} Qs</span>
+              <span>${t.duration} mins</span>
+              <span>+${t.marksPos} / &minus;${t.marksNeg}</span>
+            </div>
+          </div>
+          <button onclick="startExam('${t.id}')" class="mt-auto w-full group inline-flex items-center justify-between pl-4 pr-2 py-2.5 rounded-lg bg-navy hover:bg-navySoft text-white text-sm font-semibold transition">
+            <span>Start Mock Test</span>
+            <span class="w-6 h-6 rounded-[5px] bg-white text-navy inline-flex items-center justify-center text-xs group-hover:translate-x-0.5 transition">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ==================== Split-Screen CBT / OMR Engine ==================== */
+    function isNumerical(test, qNum) {
+      const val = test.answerKey[qNum];
+      return val !== undefined && !['A', 'B', 'C', 'D'].includes(val);
+    }
+
+    async function startExam(testId) {
+      const test = getTests().find(t => t.id === testId);
+      if (!test) return;
+
+      activeTest = test;
+      const firstQ = Math.min(...Object.keys(test.answerKey).map(Number));
+      examState = {
+        currentQ: firstQ,
+        answers: {},
+        status: { [firstQ]: 'visited' },
+        remainingSec: test.duration * 60,
+        startedAt: Date.now(),
+        timerId: null,
+        pdfUrl: null
+      };
+
+      document.getElementById('exam-title').textContent = test.title;
+      document.getElementById('exam-candidate').textContent = `Candidate: ${getUser()}`;
+
+      const paperPane = document.getElementById('exam-paper-pane');
+      if (test.hasPdf) {
+        const blob = await getPdfBlob(test.id);
+        if (blob) {
+          examState.pdfUrl = URL.createObjectURL(blob);
+          paperPane.innerHTML = `<iframe src="${examState.pdfUrl}" class="w-full h-full border-0" title="Question Paper PDF"></iframe>`;
+        } else {
+          paperPane.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-slate-200 p-8 text-center"><p class="font-semibold">PDF not found in local storage.</p><p class="text-xs text-slate-400 mt-1">Re-upload in Admin Portal or use OMR-only mode.</p></div>`;
+        }
+      } else if (test.demoQuestions) {
+        paperPane.innerHTML = `
+          <div class="bg-[#F8F9FB] min-h-full p-5 sm:p-8">
+            <div class="max-w-3xl mx-auto space-y-4">
+              <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 font-medium">
+                <strong class="text-navy">Demo Paper Mode:</strong> Read Q1&ndash;Q10 here and mark your answers on the NTA Online OMR panel on the right.
+              </div>
+              ${test.demoQuestions.map(item => `
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold text-navy">Question ${item.q}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${item.sub}</span>
+                  </div>
+                  <p class="text-sm text-navy font-medium leading-relaxed">${item.text}</p>
+                  ${item.opts ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-slate-600">
+                      ${['A', 'B', 'C', 'D'].map((l, idx) => `<div class="px-3 py-2 rounded-lg bg-[#F8F9FB] border border-slate-200"><strong class="text-navy mr-1.5">(${l})</strong>${item.opts[idx]}</div>`).join('')}
+                    </div>
+                  ` : `<div class="mt-3 text-xs font-mono text-slate-500">Enter numerical value on the OMR panel.</div>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else {
+        paperPane.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-slate-200 p-8 text-center"><h3 class="font-bold text-lg">OMR-Only Mode</h3><p class="text-sm text-slate-400 mt-1 max-w-md">No PDF was attached to this test. Read your question paper separately and mark your answers on the right.</p></div>`;
+      }
+
+      document.getElementById('exam-view').classList.remove('hidden');
+      renderQuestion();
+      renderPalette();
+      updateTimerUI();
+      examState.timerId = setInterval(() => {
+        examState.remainingSec--;
+        updateTimerUI();
+        if (examState.remainingSec <= 0) finalizeExam();
+      }, 1000);
+    }
+
+    function switchExamMobilePane(pane) {
+      const pPane = document.getElementById('exam-paper-pane');
+      const oPane = document.getElementById('exam-omr-pane');
+      const pTab = document.getElementById('mob-tab-paper');
+      const oTab = document.getElementById('mob-tab-omr');
+
+      if (pane === 'paper') {
+        pPane.classList.remove('hidden');
+        oPane.classList.add('hidden');
+        pTab.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white';
+        oTab.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600';
+      } else {
+        pPane.classList.add('hidden');
+        oPane.classList.remove('hidden');
+        oPane.classList.add('flex');
+        oTab.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white';
+        pTab.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600';
+      }
+    }
+
+    function updateTimerUI() {
+      const s = Math.max(0, examState.remainingSec);
+      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${hh}:${mm}:${ss}`;
+    }
+
+    function renderQuestion() {
+      const q = examState.currentQ;
+      const num = isNumerical(activeTest, q);
+      document.getElementById('omr-q-label').textContent = `Question ${q} of ${activeTest.qCount}`;
+      document.getElementById('omr-q-type').textContent = num ? 'Numerical Value' : 'Single Choice MCQ';
+
+      document.getElementById('omr-mcq-grid').classList.toggle('hidden', num);
+      document.getElementById('omr-num-box').classList.toggle('hidden', !num);
+
+      const ans = examState.answers[q] || '';
+      if (num) {
+        document.getElementById('omr-num-input').value = ans;
+      } else {
+        document.querySelectorAll('.omr-opt').forEach(btn => {
+          const sel = btn.dataset.opt === ans;
+          btn.className = sel
+            ? 'omr-opt py-3 rounded-lg border-2 border-navy bg-navy text-white font-bold text-base transition'
+            : 'omr-opt py-3 rounded-lg border-2 border-slate-200 bg-white hover:border-navy font-bold text-base text-navy transition';
+        });
+      }
+    }
+
+    function renderPalette() {
+      const qNums = Object.keys(activeTest.answerKey).map(Number).sort((a, b) => a - b);
+      document.getElementById('omr-palette').innerHTML = qNums.map(n => {
+        const st = examState.status[n] || '';
+        const cur = n === examState.currentQ ? 'current' : '';
+        return `<button class="nta-cell ${st} ${cur}" onclick="goToQ(${n})">${n}</button>`;
+      }).join('');
+    }
+
+    function goToQ(n) {
+      examState.currentQ = n;
+      if (!examState.status[n]) examState.status[n] = 'visited';
+      renderQuestion();
+      renderPalette();
+    }
+
+    function selectOption(opt) {
+      examState.answers[examState.currentQ] = opt;
+      examState.status[examState.currentQ] = 'answered';
+      renderQuestion();
+      renderPalette();
+    }
+
+    function setNumericalAnswer(val) {
+      const clean = val.trim();
+      if (clean) {
+        examState.answers[examState.currentQ] = clean;
+        examState.status[examState.currentQ] = 'answered';
+      } else {
+        delete examState.answers[examState.currentQ];
+        examState.status[examState.currentQ] = 'visited';
+      }
+      renderPalette();
+    }
+
+    function saveAndNext() {
+      const qNums = Object.keys(activeTest.answerKey).map(Number).sort((a, b) => a - b);
+      const idx = qNums.indexOf(examState.currentQ);
+      if (idx < qNums.length - 1) goToQ(qNums[idx + 1]);
+    }
+
+    function markForReview() {
+      const q = examState.currentQ;
+      examState.status[q] = examState.answers[q] ? 'answered-marked' : 'marked';
+      renderPalette();
+      saveAndNext();
+    }
+
+    function clearResponse() {
+      const q = examState.currentQ;
+      delete examState.answers[q];
+      examState.status[q] = 'visited';
+      renderQuestion();
+      renderPalette();
+    }
+
+    function confirmExitExam() {
+      openConfirm('Exit Mock Test?', 'Your current progress will not be saved if you exit without submitting.', () => {
+        clearInterval(examState.timerId);
+        if (examState.pdfUrl) URL.revokeObjectURL(examState.pdfUrl);
+        document.getElementById('exam-view').classList.add('hidden');
+      }, 'Exit Test', 'bg-red-600 hover:bg-red-700');
+    }
+
+    function confirmSubmitExam() {
+      const answeredCount = Object.keys(examState.answers).length;
+      openConfirm('Submit Mock Test?', `You have answered ${answeredCount} of ${activeTest.qCount} questions. Ready to grade your paper?`, finalizeExam, 'Submit & Grade', 'bg-emerald-600 hover:bg-emerald-700');
+    }
+
+    function finalizeExam() {
+      clearInterval(examState.timerId);
+      if (examState.pdfUrl) URL.revokeObjectURL(examState.pdfUrl);
+
+      const qNums = Object.keys(activeTest.answerKey).map(Number).sort((a, b) => a - b);
+      let correct = 0, wrong = 0, unattempted = 0, score = 0;
+      const breakdown = [];
+
+      for (const q of qNums) {
+        const official = String(activeTest.answerKey[q]).trim().toUpperCase();
+        const userAns = examState.answers[q] ? String(examState.answers[q]).trim().toUpperCase() : '';
+        let status = 'Unattempted', marks = 0;
+
+        if (!userAns) {
+          unattempted++;
+        } else if (userAns === official) {
+          correct++;
+          status = 'Correct';
+          marks = activeTest.marksPos;
+          score += marks;
+        } else {
+          wrong++;
+          status = 'Incorrect';
+          marks = -activeTest.marksNeg;
+          score += marks;
+        }
+        breakdown.push({ q, userAns: userAns || '—', official, status, marks });
+      }
+
+      const attempted = correct + wrong;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const timeSec = Math.max(1, Math.round((Date.now() - examState.startedAt) / 1000));
+
+      const sub = {
+        id: 'sub_' + Date.now(),
+        testId: activeTest.id,
+        testTitle: activeTest.title,
+        student: getUser(),
+        score,
+        maxScore: qNums.length * activeTest.marksPos,
+        correct,
+        wrong,
+        unattempted,
+        accuracy,
+        timeSec,
+        breakdown,
+        createdAt: Date.now()
+      };
+
+      const subs = getSubs();
+      subs.push(sub);
+      saveSubs(subs);
+
+      document.getElementById('exam-view').classList.add('hidden');
+      showResult(sub);
+    }
+
+    function formatTime(sec) {
+      return `${Math.floor(sec / 60)}m ${sec % 60}s`;
+    }
+
+    function showResult(sub) {
+      document.getElementById('res-test-badge').textContent = sub.testTitle;
+      document.getElementById('res-title').textContent = `${sub.student}'s Scorecard`;
+      document.getElementById('res-meta').textContent = `Completed in ${formatTime(sub.timeSec)} • Max Marks: ${sub.maxScore}`;
+      document.getElementById('res-score').textContent = `${sub.score} / ${sub.maxScore}`;
+      document.getElementById('res-correct').textContent = sub.correct;
+      document.getElementById('res-wrong').textContent = sub.wrong;
+      document.getElementById('res-accuracy').textContent = `${sub.accuracy}%`;
+
+      document.getElementById('res-tbody').innerHTML = sub.breakdown.map(r => {
+        const badge = r.status === 'Correct'
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">Correct</span>'
+          : r.status === 'Incorrect'
+            ? '<span class="px-2 py-0.5 rounded bg-red-50 text-red-600 text-xs font-semibold border border-red-200">Incorrect</span>'
+            : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-xs font-semibold">Unattempted</span>';
+        return `
+          <tr class="hover:bg-slate-50/70">
+            <td class="px-5 py-3 font-mono font-bold text-navy">Q${r.q}</td>
+            <td class="px-5 py-3 font-mono text-slate-700">${r.userAns}</td>
+            <td class="px-5 py-3 font-mono font-bold text-navy">${r.official}</td>
+            <td class="px-5 py-3">${badge}</td>
+            <td class="px-5 py-3 text-right font-mono font-semibold ${r.marks > 0 ? 'text-emerald-600' : r.marks < 0 ? 'text-red-500' : 'text-slate-400'}">${r.marks > 0 ? '+' + r.marks : r.marks}</td>
+          </tr>`;
+      }).join('');
+
+      switchView('result');
+    }
+
+    function viewSubById(id) {
+      const sub = getSubs().find(s => s.id === id);
+      if (sub) showResult(sub);
+    }
+
+    /* ==================== Leaderboard ==================== */
+    function renderLeaderboard() {
+      const filter = document.getElementById('lb-filter');
+      const curVal = filter.value;
+      const tests = getTests();
+      filter.innerHTML = `<option value="all">All Mock Tests</option>` +
+        tests.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('');
+      filter.value = curVal || 'all';
+
+      let subs = getSubs();
+      if (filter.value !== 'all') subs = subs.filter(s => s.testId === filter.value);
+      subs.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || a.timeSec - b.timeSec);
+
+      const tbody = document.getElementById('lb-tbody');
+      if (!subs.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-5 py-12 text-center text-slate-400">No attempts yet. Complete a mock test to appear on the leaderboard.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = subs.map((s, idx) => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="px-5 py-3.5 font-mono font-bold text-navy">#${idx + 1}</td>
+          <td class="px-5 py-3.5 font-semibold text-navy">${escapeHtml(s.student)}</td>
+          <td class="px-5 py-3.5 text-slate-600">${escapeHtml(s.testTitle)}</td>
+          <td class="px-5 py-3.5 font-mono"><strong class="text-navy">${s.score}</strong> <span class="text-slate-400">/ ${s.maxScore}</span></td>
+          <td class="px-5 py-3.5 font-mono"><span class="text-emerald-600 font-semibold">${s.correct}</span> / <span class="text-red-500 font-semibold">${s.wrong}</span></td>
+          <td class="px-5 py-3.5 font-mono font-semibold text-navy">${s.accuracy}%</td>
+          <td class="px-5 py-3.5 font-mono text-slate-500">${formatTime(s.timeSec)}</td>
+          <td class="px-5 py-3.5 text-right">
+            <button onclick="viewSubById('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-navy transition">Analysis</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ==================== Initialize ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStudentUI();
+      renderArcStepper();
+      startArcAutoCycle();
+      switchView('dashboard');
+    });
+  </script>
+</body>
+</html>
