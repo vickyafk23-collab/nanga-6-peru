@@ -287,7 +287,15 @@ app.post('/api/admin/tests', checkAdmin, async (req, res) => {
   const id = 'test_' + Date.now();
   const { data, error } = await supabase
     .from('omr_tests')
-    .insert({ id, title, duration: Number(duration) || 180, marks_pos: Number(marksPos), marks_neg: Number(marksNeg), q_count: qCount, answer_key: answerKey })
+    .insert({
+      id,
+      title,
+      duration: Number(duration) || 180,
+      marks_pos: Number(marksPos),
+      marks_neg: Number(marksNeg),
+      q_count: qCount,
+      answer_key: answerKey
+    })
     .select()
     .single();
   if (error) return res.status(500).json({ error: error.message });
@@ -295,8 +303,18 @@ app.post('/api/admin/tests', checkAdmin, async (req, res) => {
 });
 
 app.delete('/api/admin/tests/:id', checkAdmin, async (req, res) => {
-  await supabase.from('omr_tests').delete().eq('id', req.params.id);
-  res.json({ ok: true });
+  try {
+    const testId = req.params.id;
+    await supabase.from('omr_sessions').delete().eq('test_id', testId);
+    await supabase.from('omr_submissions').delete().eq('test_id', testId);
+
+    const { error } = await supabase.from('omr_tests').delete().eq('id', testId);
+    if (error) return res.status(500).json({ error: error.message });
+
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 app.get('/api/admin/overview', checkAdmin, async (req, res) => {
